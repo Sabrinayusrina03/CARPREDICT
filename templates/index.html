@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CarPredict</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<nav class="navbar">
+
+    <div class="logo">
+    <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Logo">
+    </div>
+    
+
+    <ul class="nav-links">
+        <li><a href="/" class="active">Beranda</a></li>
+        <li><a href="/prediksi">Prediksi</a></li>
+        <li><a href="/artikel">Artikel</a></li>
+        <li><a href="/tentang">Tentang Kami</a></li>
+    </ul>
+
+</nav>
+
+<section class="hero">
+
+    <div class="hero-text">
+
+        <h1>
+            Prediksi Harga Mobil<br>
+            <span>Dengan Cepat, Akurat,</span><br>
+            dan Cerdas
+        </h1>
+
+        <p>
+            Dapatkan estimasi harga mobil bekas secara <b>instan</b> 
+            berdasarkan data kendaraan yang akurat.
+            Cukup beberapa detik untuk hasil yang lebih mudah dan terpercaya.
+        </p>
+
+    </div>
+
+        <div class="hero-image">
+
+            <div class="circle big"></div>
+
+
+            <img
+                src="{{ url_for('static', filename='images/car.png') }}"
+                alt="Car">
+
+        </div>
+
+</section>
+
+<section class="features">
+
+    <div class="feature-card">
+
+        <div class="icon">⚡</div>
+
+        <div>
+            <h3>Cepat</h3>
+            <p>Prediksi instan dalam hitungan detik.</p>
+        </div>
+
+    </div>
+
+    <div class="feature-card">
+
+        <div class="icon">🎯</div>
+
+        <div>
+            <h3>Akurat</h3>
+            <p>Model AI memberikan hasil yang akurat.</p>
+        </div>
+
+    </div>
+
+    <div class="feature-card">
+
+        <div class="icon">🙂</div>
+
+        <div>
+            <h3>Mudah</h3>
+            <p>Tampilan sederhana dan mudah digunakan.</p>
+        </div>
+
+    </div>
+
+    <div class="feature-card">
+
+        <div class="icon">🛡️</div>
+
+        <div>
+            <h3>Terpercaya</h3>
+            <p>Data aman dan hasil dapat diandalkan.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!--FOOTER-->
+
+<footer>
+    <div class="footer-content">
+
+        <div class="footer-section">
+            <h3>CarPredict AI</h3>
+            <p>
+                Sistem prediksi harga mobil bekas menggunakan
+                XGBoost dan Explainable AI (SHAP).
+            </p>
+        </div>
+
+        <div class="footer-section">
+            <h3>Menu</h3>
+            <ul>
+                <li><a href="/">Home</a></li>
+                <li><a href="/prediksi">Prediksi</a></li>
+                <li><a href="/artikel">Artikel</a></li>
+                <li><a href="/tentang">Tentang</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-section">
+            <h3>Kontak</h3>
+            <p>Email: CarPredict@example.com</p>
+            <p>Universitas Gunadarma</p>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        © 2026 CarPredict AI
+        Sistem Prediksi Harga Mobil Bekas Menggunakan Algoritma XGBoost dan Explainable AI (SHAP)
+    </div>
+</footer>
+
+</body>
+</html>

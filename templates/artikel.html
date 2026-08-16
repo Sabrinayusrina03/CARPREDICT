@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Artikel Otomotif | CarPredict</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+
+<nav class="navbar">
+
+    <div class="logo">
+    <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Logo">
+    </div>
+
+    <ul class="nav-links">
+        <li><a href="/">Beranda</a></li>
+        <li><a href="/prediksi">Prediksi</a></li>
+        <li><a href="/artikel" class="active">Artikel</a></li>
+        <li><a href="/tentang">Tentang Kami</a></li>
+    </ul>
+
+</nav>
+
+<!-- ================= ARTIKEL ================= -->
+
+<section class="artikel">
+
+    <h1> Berita Otomotif Indonesia</h1>
+
+    <p class="subtitle">
+        Berita terbaru seputar dunia otomotif Indonesia
+    </p>
+
+    {% if articles %}
+
+    <div class="artikel-grid">
+
+        {% for article in articles %}
+
+        <div class="artikel-card">
+
+            {% if article.urlToImage %}
+                <img src="{{ article.urlToImage }}"
+                     alt="{{ article.title }}">
+            {% else %}
+                <img src="{{ url_for('static',
+                        filename='images/no-image.jpg') }}"
+                     alt="No Image">
+            {% endif %}
+
+            <div class="artikel-content">
+
+                <h3>{{ article.title }}</h3>
+
+                <div class="artikel-date">
+
+                    📅
+                    {% if article.publishedAt %}
+                        {{ article.publishedAt[:10] }}
+                    {% else %}
+                        -
+                    {% endif %}
+
+                </div>
+
+                <div class="artikel-date">
+
+                    {% if article.source %}
+                        {{ article.source }}
+                    {% else %}
+                        GNews
+                    {% endif %}
+
+                </div>
+
+                <p class="artikel-desc">
+
+                    {% if article.description %}
+                        {{ article.description }}
+                    {% else %}
+                        Deskripsi berita tidak tersedia.
+                    {% endif %}
+
+                </p>
+
+                <a
+                    href="{{ article.url }}"
+                    target="_blank"
+                    class="artikel-btn">
+
+                    Baca Selengkapnya →
+
+                </a>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    {% else %}
+
+    <div class="no-artikel">
+
+        {% if artikel_error %}
+            <h2>Berita sedang tidak bisa dimuat.</h2>
+            <p>{{ artikel_error }}</p>
+        {% else %}
+            <h2>Tidak ada berita otomotif.</h2>
+            <p>Silakan coba beberapa saat lagi.</p>
+        {% endif %}
+
+    </div>
+
+    {% endif %}
+
+</section>
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+    <div class="footer-content">
+
+        <div class="footer-section">
+            <h3>CarPredict AI</h3>
+            <p>
+                Sistem prediksi harga mobil bekas menggunakan
+                XGBoost dan Explainable AI (SHAP).
+            </p>
+        </div>
+
+        <div class="footer-section">
+            <h3>Menu</h3>
+            <ul>
+                <li><a href="/">Home</a></li>
+                <li><a href="/prediksi">Prediksi</a></li>
+                <li><a href="/artikel">Artikel</a></li>
+                <li><a href="/tentang">Tentang</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-section">
+            <h3>Kontak</h3>
+            <p>Email: CarPredict@example.com</p>
+            <p>Universitas Gunadarma</p>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        © 2026 CarPredict AI
+        Sistem Prediksi Harga Mobil Bekas Menggunakan Algoritma XGBoost dan Explainable AI (SHAP)
+    </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tentang Kami | CarPredict</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<!-- NAVBAR -->
+
+<nav class="navbar">
+
+    <div class="logo">
+        <img src="{{ url_for('static', filename='images/logo.png') }}"
+             alt="CarPredict">
+    </div>
+
+    <ul class="nav-links">
+        <li><a href="/">Beranda</a></li>
+        <li><a href="/prediksi">Prediksi</a></li>
+        <li><a href="/artikel">Artikel</a></li>
+        <li><a href="/tentang" class="active">Tentang Kami</a></li>
+    </ul>
+
+</nav>
+
+<!-- ABOUT -->
+
+<section class="about">
+
+    <div class="about-wrapper">
+
+        <div class="about-text">
+
+            <h1>CarPredict</h1>
+
+            <p>
+                CarPredict AI merupakan sistem berbasis web yang dirancang untuk 
+                membantu pengguna memperkirakan harga mobil bekas berdasarkan 
+                karakteristik kendaraan menggunakan algoritma XGBoost.
+                Sistem ini juga memanfaatkan Explainable Artificial Intelligence (SHAP) 
+                sehingga pengguna dapat memahami faktor-faktor yang memengaruhi hasil prediksi.
+            </p>
+
+
+            <div class="about-stats">
+
+                <div class="stat-box">
+                    <h2>XGBoost</h2>
+                    <p>Machine Learning</p>
+                </div>
+
+                <div class="stat-box">
+                    <h2>SHAP</h2>
+                    <p>Explainable AI</p>
+                </div>
+
+                <div class="stat-box">
+                    <h2>Cepat</h2>
+                    <p>Prediksi Instan</p>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="about-image">
+
+            <img src="{{ url_for('static', filename='images/car.png') }}"
+                 alt="CarPredict">
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+    <div class="footer-content">
+
+        <div class="footer-section">
+            <h3>CarPredict AI</h3>
+            <p>
+                Sistem prediksi harga mobil bekas menggunakan
+                XGBoost dan Explainable AI (SHAP).
+            </p>
+        </div>
+
+        <div class="footer-section">
+            <h3>Menu</h3>
+            <ul>
+                <li><a href="/">Home</a></li>
+                <li><a href="/prediksi">Prediksi</a></li>
+                <li><a href="/artikel">Artikel</a></li>
+                <li><a href="/tentang">Tentang</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-section">
+            <h3>Kontak</h3>
+            <p>Email: CarPredict@example.com</p>
+            <p>Universitas Gunadarma</p>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        © 2026 CarPredict AI
+        Sistem Prediksi Harga Mobil Bekas Menggunakan Algoritma XGBoost dan Explainable AI (SHAP)
+    </div>
+</footer>
+
+</body>
+</html>

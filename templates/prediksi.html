@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Prediksi Harga Mobil</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<nav class="navbar">
+
+    <div class="logo">
+        <img src="{{ url_for('static', filename='images/logo.png') }}" alt="CarPredict Logo">
+    </div>
+
+    <ul class="nav-links">
+        <li><a href="/">Beranda</a></li>
+        <li><a href="/prediksi" class="active">Prediksi</a></li>
+        <li><a href="/artikel">Artikel</a></li>
+        <li><a href="/tentang">Tentang Kami</a></li>
+    </ul>
+
+</nav>
+
+<div class="container">
+
+    <h1>Prediksi Harga Mobil Bekas</h1>
+
+    <div class="grid">
+
+        <!-- FORM -->
+        <div class="card">
+
+            <h2>Data Kendaraan</h2>
+
+            <form action="/predict" method="POST">
+
+                <!-- MEREK -->
+                <label>Merek Mobil</label>
+                <select id="brandSelect" name="brand" required
+                        onchange="carPredictBrandChanged(this.value)">
+                    <option value="" disabled {% if not selected_brand %}selected{% endif %}>Pilih Merek</option>
+                    {% for b in brands %}
+                    <option value="{{ b }}"
+                        {% if selected_brand == b %}selected{% endif %}>
+                        {{ b }}
+                    </option>
+                    {% endfor %}
+                </select>
+
+                <!-- MODEL (dependent dropdown) -->
+                <label>Model Mobil</label>
+
+                <input
+                    id="modelInput"
+                    name="car_name"
+                    list="modelList"
+                    placeholder="Pilih Model"
+                    required
+                    value="{{ selected_model if selected_model else '' }}"
+                >
+
+                <datalist id="modelList"></datalist>
+
+                <!-- TAHUN -->
+                <label>Tahun</label>
+                <select name="year" required>
+                    <option value="" disabled {% if not selected_year %}selected{% endif %}>Pilih Tahun</option>
+                    {% for y in years %}
+                    <option value="{{ y }}"
+                        {% if selected_year == y|string %}selected{% endif %}>
+                        {{ y }}
+                    </option>
+                    {% endfor %}
+                </select>
+
+                <!-- KILOMETER -->
+                <label>Jarak Tempuh (KM)</label>
+                <input type="number"
+                       name="mileage"
+                       min="0"
+                       placeholder="Contoh: 45000"
+                       value="{{ selected_km if selected_km else '' }}"
+                       required>
+
+                <!-- TRANSMISI -->
+                <label>Transmisi</label>
+                <select name="transmission">
+                    <option value="Automatic"
+                        {% if selected_transmisi != 'Manual' %}selected{% endif %}>Automatic</option>
+                    <option value="Manual"
+                        {% if selected_transmisi == 'Manual' %}selected{% endif %}>Manual</option>
+                </select>
+
+                <button type="submit">
+                    Prediksi Harga
+                </button>
+
+            </form>
+
+        </div>
+
+        <!-- HASIL -->
+        <div>
+
+            <div class="card">
+
+                <h2>Hasil Prediksi</h2>
+
+                <div class="price">
+
+                    {% if prediction %}
+                        {{ prediction }}
+                    {% elif error %}
+                        <span style="color:#ef4444;">{{ error }}</span>
+                    {% else %}
+                        Silakan isi data kendaraan terlebih dahulu.
+                    {% endif %}
+
+                </div>
+
+                {% if prediction %}
+                <p class="insight-text">
+                    Harga di atas merupakan estimasi harga mobil bekas berdasarkan
+                    data kendaraan yang dimasukkan ke dalam sistem.
+                </p>
+                {% endif %}
+
+            </div>
+
+            {% if show_shap %}
+
+            <div class="card shap-card">
+
+                <h2>Interpretasi Hasil Prediksi (SHAP)</h2>
+
+                <img
+                    src="{{ url_for('static', filename='images/' + shap_image) }}"
+                    class="shap-image"
+                    alt="SHAP Waterfall Plot">
+
+                <p class="insight-text">
+                    Setiap batang menunjukkan kontribusi masing-masing fitur
+                    terhadap hasil prediksi harga.
+                </p>
+
+                <!-- Tabel kontribusi fitur dari SHAP -->
+                <table class="shap-contrib">
+                    <tbody>
+
+                        <tr class="contrib-base">
+                            <td>Nilai Dasar (Base Value)</td>
+                            <td>{{ base_value_rp }}</td>
+                        </tr>
+
+                        {% for c in contributions %}
+                        <tr class="contrib-row {% if c.is_positive %}positive{% else %}negative{% endif %}">
+                            <td>{{ c.label }}</td>
+                            <td>{{ c.contrib_str }}</td>
+                        </tr>
+                        {% endfor %}
+
+                        <tr class="contrib-final">
+                            <td>Hasil Prediksi</td>
+                            <td>{{ prediction }}</td>
+                        </tr>
+
+                    </tbody>
+                </table>
+
+            </div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+    <div class="footer-content">
+
+        <div class="footer-section">
+            <h3>CarPredict AI</h3>
+            <p>
+                Sistem prediksi harga mobil bekas menggunakan
+                XGBoost dan Explainable AI (SHAP).
+            </p>
+        </div>
+
+        <div class="footer-section">
+            <h3>Menu</h3>
+            <ul>
+                <li><a href="/">Home</a></li>
+                <li><a href="/prediksi">Prediksi</a></li>
+                <li><a href="/artikel">Artikel</a></li>
+                <li><a href="/tentang">Tentang</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-section">
+            <h3>Kontak</h3>
+            <p>Email: CarPredict@example.com</p>
+            <p>Universitas Gunadarma</p>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        © 2026 CarPredict AI
+        Sistem Prediksi Harga Mobil Bekas Menggunakan Algoritma XGBoost dan Explainable AI (SHAP)
+    </div>
+</footer>
+
+<!-- ================= JS DROPDOWN ================= -->
+<script>
+    const BRAND_MODELS = {{ brand_models_json | safe }};
+
+    function carPredictBrandChanged(brand) {
+        const list = document.getElementById("modelList");
+        list.innerHTML = "";
+
+        if (!brand) return;
+
+        (BRAND_MODELS[brand] || []).forEach(function(model) {
+            const option = document.createElement("option");
+            option.value = model;
+            list.appendChild(option);
+        });
+    }
+
+    document.addEventListener("DOMContentLoaded", function () {
+        const brand = document.getElementById("brandSelect");
+
+        if (brand.value) {
+            carPredictBrandChanged(brand.value);
+        }
+
+        brand.addEventListener("change", function () {
+            document.getElementById("modelInput").value = "";
+            carPredictBrandChanged(this.value);
+        });
+    });
+</script>
+
+</body>
+</html>
