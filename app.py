@@ -20,7 +20,10 @@ import matplotlib.ticker as mticker
 load_dotenv()
 GNEWS_API_KEY = os.getenv("GNEWS_API_KEY")
 
-app = Flask(__name__)
+# Direktori absolut agar path tidak bergantung pada working directory
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
+app = Flask(__name__, static_folder=os.path.join(BASE_DIR, "static"))
 app.config["TEMPLATES_AUTO_RELOAD"] = True
 
 # ── ARTIKEL CACHE ─────────────────────────────────────────────────────────────
@@ -28,10 +31,10 @@ ARTIKEL_CACHE_TTL = 900
 _artikel_cache = {"timestamp": 0, "articles": None, "artikel_error": None}
 
 # ── MODEL ─────────────────────────────────────────────────────────────────────
-model = joblib.load("models/model_xgboost.pkl")
+model = joblib.load(os.path.join(BASE_DIR, "models", "model_xgboost.pkl"))
 
 # ── DROPDOWN DATA DARI DATASET ────────────────────────────────────────────────
-_df = pd.read_csv("data/dataset_final.csv")
+_df = pd.read_csv(os.path.join(BASE_DIR, "data", "dataset_final.csv"))
 
 BRANDS = sorted(_df["merek"].dropna().unique().tolist())
 YEARS  = sorted(_df["tahun"].dropna().astype(int).unique().tolist(), reverse=True)
@@ -51,7 +54,7 @@ def _rp(value: float) -> str:
 
 def bersihkan_shap_lama(usia_maksimal_detik: int = 3600) -> None:
     sekarang = time.time()
-    for path in glob.glob("static/images/shap_result_*.png"):
+    for path in glob.glob(os.path.join(BASE_DIR, "static", "images", "shap_result_*.png")):
         if sekarang - os.path.getmtime(path) > usia_maksimal_detik:
             os.remove(path)
 
@@ -131,7 +134,7 @@ def _generate_waterfall(contributions: list, base_rp: int, pred_rp: int, filenam
     ax.set_ylim(bottom=0)
 
     plt.tight_layout()
-    plt.savefig(f"static/images/{filename}", dpi=150, bbox_inches="tight")
+    plt.savefig(os.path.join(BASE_DIR, "static", "images", filename), dpi=150, bbox_inches="tight")
     plt.close()
 
 
